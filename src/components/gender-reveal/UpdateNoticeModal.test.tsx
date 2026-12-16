@@ -11,7 +11,7 @@ describe('UpdateNoticeModal', () => {
     expect(screen.getAllByRole('group')).toHaveLength(2);
 
     const link = screen.getByRole('link', { name: '업데이트 과정 보러가기' });
-    expect(link).toHaveAttribute('href', 'https://blog.naver.com/hyundgn/224387559374');
+    expect(link).toHaveAttribute('href', 'https://blog.naver.com/hyundgn/224519204351');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
@@ -23,7 +23,7 @@ describe('UpdateNoticeModal', () => {
     await user.click(screen.getByRole('button', { name: '2번째 안내 보기' }));
 
     expect(screen.getByRole('button', { name: '2번째 안내 보기' })).toHaveAttribute('aria-current', 'true');
-    expect(screen.getByRole('link', { name: '보조배터리 만들러가기' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '스토어 바로가기' })).toHaveAttribute(
       'href',
       PRODUCT_PROMO_URL,
     );
@@ -39,7 +39,7 @@ describe('UpdateNoticeModal', () => {
       expect(screen.getByRole('link', { name: '업데이트 과정 보러가기' })).toBeInTheDocument();
 
       act(() => jest.advanceTimersByTime(1));
-      expect(screen.getByRole('link', { name: '보조배터리 만들러가기' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: '스토어 바로가기' })).toBeInTheDocument();
 
       act(() => jest.advanceTimersByTime(3000));
       expect(screen.getByRole('link', { name: '업데이트 과정 보러가기' })).toBeInTheDocument();

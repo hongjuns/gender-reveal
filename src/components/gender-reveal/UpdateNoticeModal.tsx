@@ -8,7 +8,7 @@ interface UpdateNoticeModalProps {
   onClose: () => void;
 }
 
-const UPDATE_LOG_URL = 'https://blog.naver.com/hyundgn/224387559374';
+const UPDATE_LOG_URL = 'https://blog.naver.com/hyundgn/224519204351';
 
 // 좌우로 넘겨 보는 안내 슬라이드. 하단 버튼은 지금 보고 있는 슬라이드의 링크로 바뀐다.
 const SLIDES = [
@@ -21,7 +21,7 @@ const SLIDES = [
   {
     src: '/img/step1/update-notice-illustration-02.jpeg',
     alt: '버전2 업데이트: 받는 사람을 한 번에 등록하고, 관리까지 간편하게!',
-    ctaLabel: '보조배터리 만들러가기',
+    ctaLabel: '스토어 바로가기',
     ctaHref: PRODUCT_PROMO_URL,
   },
 ] as const;
