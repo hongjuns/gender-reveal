@@ -109,7 +109,11 @@ export function BalloonManager({
       )}
 
       {showCopiedToast && (
-        <div role="status" className="fixed inset-x-0 top-8 z-[60] flex justify-center px-4">
+        // 화면 정중앙에 띄우고, 토스트 바깥 영역은 클릭을 막지 않는다.
+        <div
+          role="status"
+          className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center px-4"
+        >
           <p className="m-0 rounded bg-ink px-4 py-2 font-pixel text-sm text-white shadow-lg">
             복사가 완료 되었습니다.
           </p>
