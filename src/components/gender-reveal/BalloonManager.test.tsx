@@ -11,7 +11,7 @@ const balloons = [
 function renderManager(props: Partial<React.ComponentProps<typeof BalloonManager>> = {}) {
   const onDelete = jest.fn().mockResolvedValue(undefined);
   const onCreateNew = jest.fn();
-  render(<BalloonManager balloons={balloons} onDelete={onDelete} onCreateNew={onCreateNew} {...props} />);
+  render(<BalloonManager babyNickname="콩이" balloons={balloons} onDelete={onDelete} onCreateNew={onCreateNew} {...props} />);
   return { onDelete, onCreateNew };
 }
 
@@ -21,6 +21,7 @@ describe('BalloonManager', () => {
 
     expect(screen.getByRole('heading', { name: '풍선이 생성되었어요!' })).toBeInTheDocument();
     expect(screen.getByText('링크를 복사하여 풍선 이벤트를 선물하세요.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /특별한 보조배터리/ })).toBeInTheDocument();
     const items = screen.getAllByRole('listitem');
     expect(within(items[0]).getByText('받는 사람 01')).toBeInTheDocument();
     expect(within(items[0]).getByText('할아버지, 할머니')).toBeInTheDocument();

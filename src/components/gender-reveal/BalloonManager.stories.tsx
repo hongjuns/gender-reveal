@@ -20,6 +20,7 @@ const meta: Meta<typeof BalloonManager> = {
   component: BalloonManager,
   parameters: { layout: 'fullscreen' },
   args: {
+    babyNickname: '콩이',
     balloons: [
       balloon('a', '할아버지, 할머니'),
       balloon('b', '삼촌들'),
