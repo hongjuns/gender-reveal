@@ -26,9 +26,15 @@ const SLIDES = [
   },
 ] as const;
 
+const AUTO_SLIDE_MS = 3000;
+
 export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  // 손가락으로 누르고 있는 동안에는 자동 넘김을 멈춘다.
+  const [isHolding, setIsHolding] = useState(false);
+  // 점을 눌러 같은 슬라이드로 가더라도 자동 넘김 타이머를 처음부터 다시 센다.
+  const [autoSlideKey, setAutoSlideKey] = useState(0);
   const activeSlide = SLIDES[activeIndex];
 
   function handleScroll() {
@@ -39,9 +45,18 @@ export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
 
   function goToSlide(index: number) {
     setActiveIndex(index);
+    setAutoSlideKey((key) => key + 1);
     const track = trackRef.current;
     track?.scrollTo?.({ left: index * track.clientWidth, behavior: 'smooth' });
   }
+
+  // 3초마다 다음 슬라이드로, 마지막 다음에는 첫 슬라이드로 돌아간다.
+  // activeIndex가 바뀌면(스와이프 포함) 타이머를 새로 시작한다.
+  useEffect(() => {
+    if (isHolding) return;
+    const timer = setTimeout(() => goToSlide((activeIndex + 1) % SLIDES.length), AUTO_SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [activeIndex, isHolding, autoSlideKey]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -80,6 +95,10 @@ export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
         <div
           ref={trackRef}
           onScroll={handleScroll}
+          onPointerDown={() => setIsHolding(true)}
+          onPointerUp={() => setIsHolding(false)}
+          onPointerCancel={() => setIsHolding(false)}
+          onPointerLeave={() => setIsHolding(false)}
           className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {SLIDES.map((slide, index) => (
