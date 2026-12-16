@@ -65,6 +65,7 @@ export default function ManagePage({ params, searchParams }: ManagePageProps) {
   return (
     <main className="flex min-h-[100dvh] justify-center bg-white">
       <BalloonManager
+        babyNickname={data.group.babyNickname}
         balloons={data.group.balloons}
         busyId={busyId}
         notice={notice}
