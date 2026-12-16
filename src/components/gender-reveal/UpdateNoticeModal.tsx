@@ -15,14 +15,14 @@ const SLIDES = [
   {
     src: '/img/step1/update-notice-illustration-01.jpeg',
     alt: '우리 아기만의 특별한 보조배터리 만들기! 선물상자 증정',
-    ctaLabel: '보조배터리 만들러 가기',
-    ctaHref: PRODUCT_PROMO_URL,
+    ctaLabel: '업데이트 과정 보러가기',
+    ctaHref: UPDATE_LOG_URL,
   },
   {
     src: '/img/step1/update-notice-illustration-02.jpeg',
     alt: '버전2 업데이트: 받는 사람을 한 번에 등록하고, 관리까지 간편하게!',
-    ctaLabel: '업데이트 과정 보러가기',
-    ctaHref: UPDATE_LOG_URL,
+    ctaLabel: '보조배터리 만들러가기',
+    ctaHref: PRODUCT_PROMO_URL,
   },
 ] as const;
 
