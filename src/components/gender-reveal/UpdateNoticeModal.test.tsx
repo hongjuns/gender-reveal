@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { UpdateNoticeModal } from './UpdateNoticeModal';
 import { PRODUCT_PROMO_URL } from './ProductPromoBanner';
@@ -27,6 +27,25 @@ describe('UpdateNoticeModal', () => {
       'href',
       PRODUCT_PROMO_URL,
     );
+  });
+
+  it('3초마다 다음 슬라이드로 자동으로 넘어가고, 마지막 다음에는 처음으로 돌아간다', () => {
+    jest.useFakeTimers();
+    try {
+      render(<UpdateNoticeModal onClose={jest.fn()} />);
+      expect(screen.getByRole('link', { name: '업데이트 과정 보러가기' })).toBeInTheDocument();
+
+      act(() => jest.advanceTimersByTime(2999));
+      expect(screen.getByRole('link', { name: '업데이트 과정 보러가기' })).toBeInTheDocument();
+
+      act(() => jest.advanceTimersByTime(1));
+      expect(screen.getByRole('link', { name: '보조배터리 만들러가기' })).toBeInTheDocument();
+
+      act(() => jest.advanceTimersByTime(3000));
+      expect(screen.getByRole('link', { name: '업데이트 과정 보러가기' })).toBeInTheDocument();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('오늘은 그만 보기 버튼을 노출하지 않는다', () => {
