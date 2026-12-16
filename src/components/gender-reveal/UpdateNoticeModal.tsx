@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { PRODUCT_PROMO_URL } from './ProductPromoBanner';
 
 interface UpdateNoticeModalProps {
   onClose: () => void;
@@ -9,7 +10,39 @@ interface UpdateNoticeModalProps {
 
 const UPDATE_LOG_URL = 'https://blog.naver.com/hyundgn/224387559374';
 
+// 좌우로 넘겨 보는 안내 슬라이드. 하단 버튼은 지금 보고 있는 슬라이드의 링크로 바뀐다.
+const SLIDES = [
+  {
+    src: '/img/step1/update-notice-illustration-01.jpeg',
+    alt: '우리 아기만의 특별한 보조배터리 만들기! 선물상자 증정',
+    ctaLabel: '보조배터리 만들러 가기',
+    ctaHref: PRODUCT_PROMO_URL,
+  },
+  {
+    src: '/img/step1/update-notice-illustration-02.jpeg',
+    alt: '버전2 업데이트: 받는 사람을 한 번에 등록하고, 관리까지 간편하게!',
+    ctaLabel: '업데이트 과정 보러가기',
+    ctaHref: UPDATE_LOG_URL,
+  },
+] as const;
+
 export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeSlide = SLIDES[activeIndex];
+
+  function handleScroll() {
+    const track = trackRef.current;
+    if (!track || track.clientWidth === 0) return;
+    setActiveIndex(Math.round(track.scrollLeft / track.clientWidth));
+  }
+
+  function goToSlide(index: number) {
+    setActiveIndex(index);
+    const track = trackRef.current;
+    track?.scrollTo?.({ left: index * track.clientWidth, behavior: 'smooth' });
+  }
+
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -43,24 +76,48 @@ export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
           </span>
         </button>
 
-        <div className="relative h-[351px] w-full">
-          <Image
-            src="/img/step1/update-notice-illustration.jpg"
-            alt="덕담 기능 업데이트: 신규 기능 추가, 아기에게 따뜻한 마음을 남겨보세요"
-            fill
-            className="object-cover object-top"
-            priority
-          />
+        {/* 스와이프는 브라우저 기본 가로 스크롤 + scroll-snap으로 처리한다. */}
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {SLIDES.map((slide, index) => (
+            <div
+              key={slide.src}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} / ${SLIDES.length}`}
+              className="relative aspect-[780/824] w-full shrink-0 snap-center"
+            >
+              <Image src={slide.src} alt={slide.alt} fill sizes="350px" className="object-cover" priority={index === 0} />
+            </div>
+          ))}
         </div>
 
-        <div className="w-full p-5">
+        <div className="mt-3 flex items-center gap-2">
+          {SLIDES.map((slide, index) => (
+            <button
+              key={slide.src}
+              type="button"
+              onClick={() => goToSlide(index)}
+              aria-label={`${index + 1}번째 안내 보기`}
+              aria-current={index === activeIndex}
+              className={`h-2 cursor-pointer rounded-full border-0 p-0 transition-all ${
+                index === activeIndex ? 'w-5 bg-ink' : 'w-2 bg-[#d9d9d9]'
+              }`}
+            />
+          ))}
+        </div>
+
+        <div className="w-full p-5 pt-3">
           <a
-            href={UPDATE_LOG_URL}
+            href={activeSlide.ctaHref}
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-[61px] w-full cursor-pointer items-center justify-center rounded border-0 bg-ink font-pixel text-base text-white transition hover:bg-ink/90"
           >
-            업데이트 과정 보러가기
+            {activeSlide.ctaLabel}
           </a>
         </div>
       </div>
