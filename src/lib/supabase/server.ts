@@ -21,6 +21,13 @@ export interface GenderRevealCommentRow {
   created_at: string;
 }
 
+export interface StoreLinkClickRow {
+  id: string;
+  source: string;
+  event_id: string | null;
+  created_at: string;
+}
+
 // Supabase의 GenericSchema는 Tables/Views 값 타입에 대한 구조적 assignability를 요구하는데,
 // named interface를 그대로 참조하면 인덱스 시그니처 호환 체크가 깨진다. 순수 매핑 타입으로
 // "fresh"하게 펼쳐 통과시킨다.
@@ -39,6 +46,12 @@ interface Database {
         Row: Fresh<GenderRevealCommentRow>;
         Insert: Fresh<Omit<GenderRevealCommentRow, 'id' | 'created_at'>>;
         Update: Fresh<Partial<GenderRevealCommentRow>>;
+        Relationships: [];
+      };
+      store_link_clicks: {
+        Row: Fresh<StoreLinkClickRow>;
+        Insert: Fresh<Pick<StoreLinkClickRow, 'source' | 'event_id'>>;
+        Update: Fresh<Partial<StoreLinkClickRow>>;
         Relationships: [];
       };
     };

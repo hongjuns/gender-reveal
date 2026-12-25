@@ -48,7 +48,7 @@ export function BalloonManager({
   return (
     <section className="flex w-[min(420px,100%)] flex-col bg-white px-5 pb-10 pt-5">
       {/* 공유 페이지와 같은 보조배터리 배너를 헤더 위에 노출한다. */}
-      <ProductPromoBanner babyNickname={babyNickname} />
+      <ProductPromoBanner babyNickname={babyNickname} source="manage_banner" />
 
       <div className="mt-10 text-center font-pixel text-ink">
         <h1 className="m-0 text-xl font-normal">풍선이 생성되었어요!</h1>

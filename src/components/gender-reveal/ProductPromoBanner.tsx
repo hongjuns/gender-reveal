@@ -2,15 +2,19 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { trackStoreClick, type StoreClickSource } from '@/lib/storeClicks';
 
 export const PRODUCT_PROMO_URL = 'https://smartstore.naver.com/poon_poon/products/10899236424';
 
 interface ProductPromoBannerProps {
   babyNickname: string;
+  // 어느 화면의 배너인지 클릭 기록에 남긴다.
+  source: Extract<StoreClickSource, 'reveal_banner' | 'manage_banner'>;
+  eventId?: string;
 }
 
 // Figma 258-214 상단 배너: 누르면 보조배터리 상품 페이지를 새 창으로 열고, X로 닫을 수 있다.
-export function ProductPromoBanner({ babyNickname }: ProductPromoBannerProps) {
+export function ProductPromoBanner({ babyNickname, source, eventId }: ProductPromoBannerProps) {
   const [isClosed, setIsClosed] = useState(false);
 
   if (isClosed) return null;
@@ -21,6 +25,7 @@ export function ProductPromoBanner({ babyNickname }: ProductPromoBannerProps) {
         href={PRODUCT_PROMO_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackStoreClick(source, eventId)}
         className="relative flex h-[60px] w-full items-center overflow-hidden rounded-[10px] bg-ink pl-5 pr-[111px] no-underline"
       >
         <p className="m-0 truncate text-sm font-bold leading-normal tracking-[-0.7px] text-white">
