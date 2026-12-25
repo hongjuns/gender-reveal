@@ -73,7 +73,7 @@ export default function SharedGenderRevealPage({ params, searchParams }: SharedG
       <main className="flex min-h-[100dvh] flex-col items-center bg-white">
         {event && (
           <div className="flex w-[min(420px,100%)] flex-col gap-4 px-5 pt-5">
-            <ProductPromoBanner babyNickname={event.babyNickname} />
+            <ProductPromoBanner babyNickname={event.babyNickname} source="reveal_banner" eventId={event.id} />
             {isCreated && <ShareLinkBanner shareLink={event.shareLink} />}
           </div>
         )}

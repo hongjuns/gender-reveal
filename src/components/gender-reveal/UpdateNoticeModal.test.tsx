@@ -2,8 +2,40 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { UpdateNoticeModal } from './UpdateNoticeModal';
 import { PRODUCT_PROMO_URL } from './ProductPromoBanner';
+import { trackStoreClick } from '@/lib/storeClicks';
+
+jest.mock('@/lib/storeClicks', () => ({
+  ...jest.requireActual('@/lib/storeClicks'),
+  trackStoreClick: jest.fn(),
+}));
+
+const trackStoreClickMock = trackStoreClick as jest.MockedFunction<typeof trackStoreClick>;
+
+beforeEach(() => {
+  trackStoreClickMock.mockReset();
+});
 
 describe('UpdateNoticeModal', () => {
+  it('스토어 바로가기를 누르면 update_notice로 클릭을 기록한다', async () => {
+    const user = userEvent.setup();
+    render(<UpdateNoticeModal onClose={jest.fn()} />);
+
+    await user.click(screen.getByRole('button', { name: '2번째 안내 보기' }));
+    await user.click(screen.getByRole('link', { name: '스토어 바로가기' }));
+
+    expect(trackStoreClickMock).toHaveBeenCalledTimes(1);
+    expect(trackStoreClickMock).toHaveBeenCalledWith('update_notice');
+  });
+
+  it('업데이트 과정 보러가기는 스토어 클릭으로 기록하지 않는다', async () => {
+    const user = userEvent.setup();
+    render(<UpdateNoticeModal onClose={jest.fn()} />);
+
+    await user.click(screen.getByRole('link', { name: '업데이트 과정 보러가기' }));
+
+    expect(trackStoreClickMock).not.toHaveBeenCalled();
+  });
+
   it('두 장의 안내 슬라이드를 노출하고 첫 슬라이드는 업데이트 과정 링크를 보여준다', () => {
     render(<UpdateNoticeModal onClose={jest.fn()} />);
 

@@ -12,7 +12,7 @@ const meta: Meta<typeof ProductPromoBanner> = {
       </div>
     ),
   ],
-  args: { babyNickname: '깡총이' },
+  args: { babyNickname: '깡총이', source: 'reveal_banner' },
 };
 
 export default meta;

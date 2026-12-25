@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { PRODUCT_PROMO_URL } from './ProductPromoBanner';
+import { trackStoreClick, type StoreClickSource } from '@/lib/storeClicks';
 
 interface UpdateNoticeModalProps {
   onClose: () => void;
@@ -11,7 +12,14 @@ interface UpdateNoticeModalProps {
 const UPDATE_LOG_URL = 'https://blog.naver.com/hyundgn/224519204351';
 
 // 좌우로 넘겨 보는 안내 슬라이드. 하단 버튼은 지금 보고 있는 슬라이드의 링크로 바뀐다.
-const SLIDES = [
+const SLIDES: readonly {
+  src: string;
+  alt: string;
+  ctaLabel: string;
+  ctaHref: string;
+  // 스토어로 가는 슬라이드만 클릭을 기록한다.
+  trackSource?: StoreClickSource;
+}[] = [
   {
     src: '/img/step1/update-notice-illustration-01.jpeg',
     alt: '우리 아기만의 특별한 보조배터리 만들기! 선물상자 증정',
@@ -23,8 +31,9 @@ const SLIDES = [
     alt: '버전2 업데이트: 받는 사람을 한 번에 등록하고, 관리까지 간편하게!',
     ctaLabel: '스토어 바로가기',
     ctaHref: PRODUCT_PROMO_URL,
+    trackSource: 'update_notice',
   },
-] as const;
+];
 
 const AUTO_SLIDE_MS = 3000;
 
@@ -134,6 +143,9 @@ export function UpdateNoticeModal({ onClose }: UpdateNoticeModalProps) {
             href={activeSlide.ctaHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => {
+              if (activeSlide.trackSource) trackStoreClick(activeSlide.trackSource);
+            }}
             className="flex h-[61px] w-full cursor-pointer items-center justify-center rounded border-0 bg-ink font-pixel text-base text-white transition hover:bg-ink/90"
           >
             {activeSlide.ctaLabel}
