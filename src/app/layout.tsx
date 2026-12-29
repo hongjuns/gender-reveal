@@ -48,6 +48,11 @@ export default function RootLayout({
           src="https://cloud.umami.is/script.js"
           data-website-id="75bf0172-de3e-4676-89a2-166f3c611893"
         />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8675666958515186"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Providers>{children}</Providers>
