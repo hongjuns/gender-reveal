@@ -7,7 +7,7 @@ const meta: Meta<typeof ManageLinkModal> = {
   component: ManageLinkModal,
   parameters: { layout: 'fullscreen' },
   args: {
-    manageLink: 'https://baby.bunnyverse.app/gender-reveal/manage/8f14e45f-ceea-467e-9c5f-1d2b3c4d5e6f',
+    manageLink: 'https://bunnyverse.app/gender-reveal/manage/8f14e45f-ceea-467e-9c5f-1d2b3c4d5e6f',
     onCopied: fn(),
   },
 };

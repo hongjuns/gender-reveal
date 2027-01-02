@@ -15,7 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://baby.bunnyverse.app"),
+  metadataBase: new URL("https://bunnyverse.app"),
   title: "젠더리빌 | Gender Reveal",
   description: "풍선을 터뜨려 아기의 성별을 확인해보세요",
   openGraph: {
